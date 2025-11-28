@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Portal</title>
+  <style>
+    body { font-family: Arial; background:#f4f6f9; text-align:center; }
+    form { background:#fff; padding: 60px; margin:20px auto; width:300px; border-radius:8px; box-shadow:0 4px 8px rgba(0,0,0,0.1); }
+    input, button { width:100%; padding:10px; margin:8px 0; border-radius:4px; border:1px solid #ccc; }
+    button { background:#007bff; color:#fff; border:none; cursor:pointer; }
+    button:hover { background:#0056b3; }
+  </style>
+</head>
+<body>
+  <h1>Student Portal</h1>
+  <form id="registerForm">
+    <h2>Register</h2>
+    <input type="text" name="name" placeholder="Full Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button type="submit">Register</button>
+  </form>
+  <form id="loginForm" style="display:none;">
+    <h2>Login</h2>
+    <input type="email" name="email" placeholder="Email" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+  </form>
+  <script>
+    const registerForm = document.getElementById("registerForm");
+    const loginForm = document.getElementById("loginForm");
+    registerForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      console.log("Registration Submitted:", {
+        name: this.name.value,
+        email: this.email.value,
+        password: this.password.value
+      });
+      alert("Registration successful! Please login.");
+      registerForm.style.display = "none";
+      loginForm.style.display = "block";
+    });
+    loginForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      console.log("Login Submitted:", {
+        email: this.email.value,
+        password: this.password.value
+      });
+      alert("Login successful!");
+    });
+  </script>
+</body>
+</html>
